@@ -143,6 +143,7 @@ CSS only, no animation library:
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true, // unset logs a warning in 16.5
+  experimental: { inlineCss: true }, // measured below
 }
 ```
 
@@ -179,7 +180,14 @@ Event, news and video cards use self-made raster artwork through `next/image`. `
 
 ### Other notes
 
-**One experiment:** `experimental.inlineCss`. The docs recommend it for Tailwind and first-time visitors, but it duplicates styles in the RSC payload. Measure with and without it, and keep it only if FCP or LCP improves.
+**`experimental.inlineCss` is on, after measuring it.** Lighthouse 13.9 mobile, median of 5 alternating runs per build, on a local production server:
+
+| Build | FCP | LCP | TBT | Page HTML (gzip) |
+|---|---|---|---|---|
+| CSS in a separate file | 1063 ms | 1063 ms | 18 ms | 28.6 KB |
+| CSS in the HTML | 948 ms | 948 ms | 25 ms | 73.3 KB |
+
+The page paints 115 ms sooner because it no longer waits for a stylesheet. The cost is about 45 KB more HTML on every visit, because the styles are repeated in the RSC payload. That suits a page of mostly first-time visitors. Turn it off if the site grows or returning visitors matter more.
 
 **Partial Prefetching has no visible effect here,** because the site has one route. It is set to match the framework defaults.
 

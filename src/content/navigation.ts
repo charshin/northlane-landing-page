@@ -24,7 +24,7 @@ export const navMenus: NavMenu[] = [
     label: "Get Started",
     links: [
       { label: "Wallets", description: "Find a wallet that suits you", href: "#community" },
-      { label: "Learn the basics", description: "Short videos for newcomers", href: "#videos" },
+      { label: "New here?", description: "Short videos for newcomers", href: "#videos" },
       { label: "Meetups", description: "Join an event near you", href: "#events" },
     ],
   },

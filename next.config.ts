@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Puts the CSS in the HTML, so first paint doesn't wait for a second request.
+    // Measured 115 ms faster on Lighthouse mobile; see docs/plan.md.
+    inlineCss: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

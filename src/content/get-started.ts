@@ -7,8 +7,8 @@ export const audiences: { id: AudienceId; label: string; links: NavLink[] }[] = 
     id: "institution",
     label: "Institution",
     links: [
-      { label: "Tokenize an asset", href: "#institutions" },
-      { label: "Issue a stablecoin", href: "#institutions" },
+      { label: "Bring assets online", href: "#institutions" },
+      { label: "Launch a digital dollar", href: "#institutions" },
       { label: "Review network figures", href: "#performance" },
     ],
   },

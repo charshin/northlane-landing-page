@@ -16,13 +16,13 @@ export const communityLinks: (NavLink & { description: string; Icon: LucideIcon 
     Icon: NetworkIcon,
   },
   {
-    label: "Secure by staking",
+    label: "Stake your tokens",
     description: "Earn rewards while you support a decentralized network.",
     href: "#performance",
     Icon: ShieldCheckIcon,
   },
   {
-    label: "Build an app",
+    label: "Ship something new",
     description: "Bring your next idea to a network that can keep up with it.",
     href: "#videos",
     Icon: BlocksIcon,
@@ -34,7 +34,7 @@ export const communityLinks: (NavLink & { description: string; Icon: LucideIcon 
     Icon: CodeIcon,
   },
   {
-    label: "Tokenize an asset",
+    label: "Bring assets online",
     description: "Make real-world assets easier to trade and reach.",
     href: "#institutions",
     Icon: CoinsIcon,

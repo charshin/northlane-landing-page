@@ -35,8 +35,8 @@ export const fundPartners: Partner[] = [
 export const institutions: { partner: Partner; value: string; label: string }[] = [
   { partner: partner.ostrapay, value: "OSTD", label: "Stablecoin launched this year" },
   { partner: partner.quillbank, value: "Millions", label: "Settled every day" },
-  { partner: partner.kelmora, value: "KMUSD", label: "Stablecoin issued" },
+  { partner: partner.kelmora, value: "KMUSD", label: "Dollar token in circulation" },
   { partner: partner.veymont, value: "12%", label: "Monthly growth in fund assets" },
   { partner: partner.trinvale, value: "$9B", label: "In regulated assets" },
-  { partner: partner.dawnledger, value: "$1.1B", label: "Average daily volume" },
+  { partner: partner.dawnledger, value: "$1.1B", label: "Traded on a typical day" },
 ];
