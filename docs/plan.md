@@ -16,7 +16,7 @@ Decisions made:
 | [solana-foundation/solana-com at `248ae21`](https://github.com/solana-foundation/solana-com/tree/248ae2165b1c3999f962915fa162bee1627abcc5) (18 Dec 2026) | Structure, breakpoints, colours, file sizes |
 | Docs bundled in the `next@16.5.3` npm package | Static shell decisions |
 
-**Gap:** solana.com served a bot checkpoint (HTTP 429) to a scripted request, so the live page has not been seen or measured. Layout details come from source code. Visual matching needs your screenshots (step 1 of the build).
+**Gap:** solana.com served a bot checkpoint (HTTP 429) to a scripted request, so layout details came from source code. They have since been checked against full-page screenshots at 375, 768 and 1440 px (`docs/reference/`, not in git). The live page's performance has not been measured.
 
 ---
 
@@ -75,11 +75,11 @@ The footer carries a notice: "Unofficial educational demo. Not affiliated with S
 |---|---|---|---|---|---|
 | 1 | Header | Sticky, 56 px, dropdowns | Menu button | Menu button | Server + client menus |
 | 2 | Hero | Near full height, title left, promo card at bottom left | Same | Promo card full width | Server + client dialog |
-| 3 | Logo strip | One row of 6 | One row | Wraps to 3 × 2 | Server |
+| 3 | Logo strip | One row of 6 | One row | One row, scrolls sideways | Server |
 | 4 | Events | Carousel, 456 px cards | 356 px cards | Full-width cards | Server cards in client carousel |
 | 5 | Performance | Title left, 2 counters right, 4 stats below | Stacked | Stacked | Server |
 | 6 | What's happening | 220 px category rail + rows | 3-column category grid above rows | Same, compact | Client filter |
-| 7 | Institutions | 4-column grid with mixed spans, 6 cards | 2 columns | 1 column | Server |
+| 7 | Institutions | 4 equal columns, 6 cards, last 2 cells empty | 2 columns | 1 column | Server |
 | 8 | News | Carousel, wide banners (max 1360 px) | 700 px cards | Full width | Server cards in client carousel |
 | 9 | Videos | Carousel, 800 px cards | 700 px | Full width | Server cards in client carousel |
 | 10 | Community | 3-column link cards over the earth arcs | 2 columns | 1 column | Server |
@@ -189,7 +189,7 @@ Event, news and video cards use self-made raster artwork through `next/image`. `
 
 ## 4. Build steps
 
-1. **Reference:** you save full-page screenshots of solana.com at 390, 768 and 1440 px in `docs/reference/`. Keep them out of anything published.
+1. **Reference:** you save full-page screenshots of solana.com at 375, 768 and 1440 px in `docs/reference/`. Keep them out of anything published.
 2. **Scaffold:**
    - Run `git init -b main` in the repo root.
    - Run `create-next-app` with TypeScript, Tailwind, ESLint, `src/` and `--disable-git`. Its own git step also makes an "Initial commit"; turning it off leaves the first commit to you.

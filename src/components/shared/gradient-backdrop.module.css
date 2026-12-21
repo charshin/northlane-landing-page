@@ -1,0 +1,55 @@
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Soft violet and green bands, weighted to the lower right. */
+.hero {
+  /* Oversized so the drift never reveals an edge. */
+  inset: -6%;
+  background:
+    linear-gradient(100deg, #000 22%, transparent 62%),
+    radial-gradient(ellipse 34% 26% at 92% 14%, #4a0d8acc, transparent),
+    radial-gradient(ellipse 46% 5% at 74% 62%, #1f8a5acc, transparent),
+    radial-gradient(ellipse 50% 9% at 84% 72%, #2a6f7a99, transparent),
+    radial-gradient(ellipse 52% 9% at 70% 82%, #8a1fc4d9, transparent),
+    radial-gradient(ellipse 40% 6% at 58% 90%, #1f8a5a99, transparent),
+    radial-gradient(ellipse 60% 14% at 88% 97%, #6a12b0d9, transparent);
+}
+
+/* Thin horizontal light trails. */
+.streaks {
+  background:
+    radial-gradient(ellipse 30% 2px at 12% 22%, #b8ffd9, #2be37f 35%, transparent),
+    radial-gradient(ellipse 26% 2px at 72% 25%, #ffe1ff, #b64be0 35%, transparent),
+    radial-gradient(ellipse 34% 2px at 32% 41%, #d5fff5, #25cfa0 35%, transparent),
+    radial-gradient(ellipse 22% 2px at 96% 49%, #ffffff, #c069ee 35%, transparent),
+    radial-gradient(ellipse 38% 2px at 55% 58%, #ffffff, #33d9b2 30%, transparent),
+    radial-gradient(ellipse 30% 2px at 27% 76%, #b8ffd9, #2be37f 35%, transparent),
+    radial-gradient(ellipse 24% 1px at 68% 88%, #9ff5ff, #2a9fb8 35%, transparent),
+    radial-gradient(ellipse 48% 22% at 14% 34%, #0f7a4a80, transparent),
+    radial-gradient(ellipse 50% 20% at 48% 62%, #0f7a5c73, transparent),
+    radial-gradient(ellipse 34% 18% at 88% 44%, #5a2a7a66, transparent);
+}
+
+/* Violet glow rising from the bottom edge. */
+.horizon {
+  background:
+    radial-gradient(ellipse 34% 7% at 18% 88%, #b01fe0b3, transparent),
+    radial-gradient(ellipse 36% 6% at 82% 84%, #b01fe0b3, transparent),
+    radial-gradient(ellipse 40% 5% at 48% 78%, #1f8a6a99, transparent),
+    radial-gradient(ellipse 30% 6% at 96% 66%, #2a6f7a80, transparent),
+    radial-gradient(ellipse 90% 26% at 50% 100%, #6a12b0cc, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-3%, 2%, 0);
+  }
+}
