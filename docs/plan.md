@@ -73,7 +73,7 @@ The footer carries a notice: "Unofficial educational demo. Not affiliated with S
 
 | # | Section | Desktop (≥1280) | Tablet (≥768) | Mobile | Type |
 |---|---|---|---|---|---|
-| 1 | Header | Sticky, 56 px, dropdowns | Menu button | Menu button | Server + client menus |
+| 1 | Header | Sticky, 56 px, dropdowns | Menu button | Menu button | Server + client mobile menu |
 | 2 | Hero | Near full height, title left, promo card at bottom left | Same | Promo card full width | Server + client dialog |
 | 3 | Logo strip | One row of 6 | One row | One row, scrolls sideways | Server |
 | 4 | Events | Carousel, 456 px cards | 356 px cards | Full-width cards | Server cards in client carousel |
@@ -96,7 +96,7 @@ src/
 ├── components/
 │   ├── ui/                   # shadcn (Base UI): button, dialog, tabs, sheet,
 │   │                         #   accordion, navigation-menu
-│   ├── layout/               # site-header, desktop-nav*, mobile-nav*, site-footer
+│   ├── layout/               # site-header, desktop-nav, mobile-nav*, site-footer
 │   ├── sections/             # one file per section, server components
 │   └── shared/               # container, section-heading, gradient-backdrop, wordmark,
 │                             #   media-card, stat, carousel*, get-started-dialog*, activity-filter*
@@ -104,7 +104,7 @@ src/
 └── lib/utils.ts
 ```
 
-`*` marks the only client components: 5 of our own, plus the `ui/` primitives they import.
+`*` marks the only client components: 4 of our own, plus the `ui/` primitives. `desktop-nav` stays on the server because it only composes Base UI parts, which are client modules themselves.
 
 ### Rules
 
@@ -214,11 +214,11 @@ Uses the `verify-prod-build` skill: a separate build folder and a port other tha
 | Static rule works | Temporarily adding `await cookies()` makes the build fail; then revert |
 | Complete shell | With JavaScript off, every section and heading is visible |
 | No streaming | The prerendered HTML has no `$RC("B:` marker |
-| Client boundary | `"use client"` appears only in `ui/` and the 5 listed components |
+| Client boundary | `"use client"` appears only in `ui/` and the 4 listed components |
 | Responsive | Playwright screenshots at 390, 768, 1280 and 1440 px match the references in layout, with no horizontal scroll |
 | Image sizes | At 390, 768 and 1440 px (1x), each card's `currentSrc` width matches its `sizes` preset; repeat at 390 px and 3x |
 | Interaction | Menus, dialog, tabs, filter and carousel work by keyboard and touch |
-| Accessibility | No axe violations; reduced motion stops the hero drift and reveals |
+| Accessibility | No axe violations in our own markup (Base UI's focus guards trigger `aria-hidden-focus` while a dropdown is open); reduced motion stops the hero drift and reveals |
 | Performance (targets, Lighthouse mobile, median of 5 runs) | LCP ≤ 2.0 s, CLS ≤ 0.05, TBT ≤ 150 ms |
 | Code quality | `tsc --noEmit` and ESLint are clean |
 

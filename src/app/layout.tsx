@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -31,9 +33,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The site is dark only. `dark` switches on the `dark:` styles in components/ui.
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      // Next.js turns smooth scrolling off during route changes when it sees this.
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full scroll-pt-14 antialiased motion-safe:scroll-smooth`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
