@@ -14,7 +14,7 @@ export function Activity() {
           action={<PillLink href="#news">View all</PillLink>}
         />
       </Container>
-      <div className="mt-10 border-y xl:mt-16">
+      <div className="reveal mt-10 border-y xl:mt-16">
         <Container className="max-xl:px-0 md:max-xl:px-0">
           <ActivityFilter />
         </Container>

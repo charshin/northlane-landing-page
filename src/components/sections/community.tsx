@@ -7,7 +7,7 @@ import { headings } from "@/content/headings";
 export function Community() {
   return (
     <section id="community" aria-labelledby="community-title" className="px-2 py-10">
-      <div className="relative isolate mx-auto max-w-[1828px] overflow-hidden rounded-xl bg-card">
+      <div className="relative isolate mx-auto max-w-[1828px] overflow-clip rounded-xl bg-card">
         <GradientBackdrop variant="horizon" />
         <GlobeLines />
         <Container className="pt-10 pb-28">
@@ -25,7 +25,7 @@ export function Community() {
               {headings.community.description}
             </p>
           </div>
-          <ul className="mt-10 grid gap-1 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="reveal mt-10 grid gap-1 md:grid-cols-2 xl:grid-cols-3">
             {communityLinks.map(({ Icon, ...link }) => (
               <li key={link.label}>
                 <a

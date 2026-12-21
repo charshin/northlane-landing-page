@@ -11,7 +11,7 @@ export function Performance() {
     <section
       id="performance"
       aria-labelledby="performance-title"
-      className="overflow-hidden border-b py-10"
+      className="overflow-clip border-b py-10"
     >
       <Container className="flex flex-col gap-12 xl:flex-row xl:justify-between">
         <SectionHeading
@@ -19,7 +19,7 @@ export function Performance() {
           {...headings.performance}
           className="self-start"
         />
-        <div className="relative divide-y xl:w-[35%]">
+        <div className="reveal relative divide-y xl:w-[35%]">
           <div
             aria-hidden="true"
             className="absolute inset-y-0 left-0 w-px bg-linear-to-b from-[#d884f0] to-[#44eba6]"
@@ -38,7 +38,7 @@ export function Performance() {
       </div>
 
       <Container className="px-0 md:px-0 xl:px-0">
-        <div className="grid grid-cols-2 xl:grid-cols-4">
+        <div className="reveal grid grid-cols-2 xl:grid-cols-4">
           {networkStats.map((stat, index) => (
             <StatBlock
               key={stat.label}

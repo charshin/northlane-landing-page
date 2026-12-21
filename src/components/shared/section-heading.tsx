@@ -31,6 +31,8 @@ export function SectionHeading({
     <div
       className={cn(
         "flex flex-col gap-4 md:flex-row md:items-end md:justify-between",
+        // The hero title is on screen at load, so it never waits for an effect.
+        level === 2 && "reveal",
         className,
       )}
     >

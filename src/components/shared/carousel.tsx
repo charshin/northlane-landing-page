@@ -82,7 +82,7 @@ export function Carousel({ label, header, children }: CarouselProps) {
         ref={listRef}
         aria-label={label}
         tabIndex={0}
-        className="mt-8 flex snap-x snap-mandatory scroll-px-(--gutter) gap-2 overflow-x-auto px-(--gutter) outline-none [--gutter:1.25rem] [scrollbar-width:none] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset motion-safe:scroll-smooth md:[--gutter:2rem] xl:mt-12 xl:[--gutter:max(2.5rem,calc((100vw-1440px)/2+2.5rem))]"
+        className="reveal mt-8 flex snap-x snap-mandatory scroll-px-(--gutter) gap-2 overflow-x-auto px-(--gutter) outline-none [--gutter:1.25rem] [scrollbar-width:none] focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset motion-safe:scroll-smooth md:[--gutter:2rem] xl:mt-12 xl:[--gutter:max(2.5rem,calc((100vw-1440px)/2+2.5rem))]"
       >
         {children}
       </ul>

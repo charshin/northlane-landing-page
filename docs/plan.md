@@ -130,7 +130,7 @@ CSS only, no animation library:
 
 - Hover transitions, and Base UI open/close transitions.
 - Hero gradient drift, `transform` only.
-- Scroll reveal through `animation-timeline: view()`, inside `@supports` and `prefers-reduced-motion: no-preference`. Content is visible by default, so unsupported browsers and no-JS visitors lose only the effect.
+- Scroll reveal through `animation-timeline: view()`, inside `@supports` and `prefers-reduced-motion: no-preference`. Content is visible by default, so unsupported browsers lose only the effect. An ancestor with `overflow: hidden` breaks the effect (it becomes the tracked scroll container), so those sections use `overflow: clip`.
 
 ---
 

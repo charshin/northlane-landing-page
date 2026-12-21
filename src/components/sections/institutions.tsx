@@ -15,7 +15,7 @@ export function Institutions() {
           {...headings.institutions}
           action={<PillLink href="#news">View all</PillLink>}
         />
-        <div className="relative isolate mt-10 overflow-hidden rounded-2xl border bg-[radial-gradient(ellipse_60%_40%_at_70%_100%,#3a1466aa,transparent)] xl:mt-16">
+        <div className="reveal relative isolate mt-10 overflow-hidden rounded-2xl border bg-[radial-gradient(ellipse_60%_40%_at_70%_100%,#3a1466aa,transparent)] xl:mt-16">
           <SlantedLines />
           {/* Every cell draws its right and bottom line; the outer ones are clipped. */}
           <ul className="-mr-px -mb-px grid md:grid-cols-2 xl:grid-cols-4">
