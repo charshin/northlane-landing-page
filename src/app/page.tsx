@@ -1,25 +1,22 @@
-import { Container } from "@/components/shared/container";
-import { GradientBackdrop } from "@/components/shared/gradient-backdrop";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { Community } from "@/components/sections/community";
+import { Hero } from "@/components/sections/hero";
+import { Institutions } from "@/components/sections/institutions";
+import { Performance } from "@/components/sections/performance";
+import { PartnerStrip } from "@/components/shared/partner-strip";
+import { heroPartners } from "@/content/partners";
 
-// Placeholder hero until the sections are built (plan steps 5 and 6).
 export default function Home() {
   return (
     <main id="main" className="flex-1">
-      <section
-        id="hero"
-        className="relative isolate flex min-h-[calc(100svh-57px)] items-center border-b"
-      >
-        <GradientBackdrop variant="hero" />
-        <Container className="py-12">
-          <SectionHeading
-            level={1}
-            title="One open network"
-            titleLight="for every market."
-            description="A fast, shared foundation for payments, trading and digital assets."
-          />
-        </Container>
-      </section>
+      <Hero />
+      <PartnerStrip
+        partners={heroPartners}
+        label="Companies on the network"
+        className="border-b py-10 xl:py-16"
+      />
+      <Performance />
+      <Institutions />
+      <Community />
     </main>
   );
 }

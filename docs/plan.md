@@ -99,7 +99,7 @@ src/
 │   ├── layout/               # site-header, desktop-nav, mobile-nav*, site-footer
 │   ├── sections/             # one file per section, server components
 │   └── shared/               # container, section-heading, gradient-backdrop, wordmark,
-│                             #   media-card, stat, carousel*, get-started-dialog*, activity-filter*
+│                             #   pill-link, partner-strip, stat-block, media-card, carousel*, get-started-dialog*, activity-filter*
 ├── content/                  # typed data: navigation, hero, events, stats, activity, ...
 └── lib/utils.ts
 ```
