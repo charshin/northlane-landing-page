@@ -99,7 +99,7 @@ src/
 │   ├── layout/               # site-header, desktop-nav, mobile-nav*, site-footer
 │   ├── sections/             # one file per section, server components
 │   └── shared/               # container, section-heading, gradient-backdrop, wordmark,
-│                             #   pill-link, partner-strip, stat-block, media-card, carousel*, get-started-dialog*, activity-filter*
+│                             #   pill-link, partner-strip, stat-block, card-image, carousel*, carousel-item, get-started-dialog*, activity-filter*
 ├── content/                  # typed data: navigation, hero, events, stats, activity, ...
 └── lib/utils.ts
 ```
@@ -168,13 +168,13 @@ Event, news and video cards use self-made raster artwork through `next/image`. `
 
 | Card | `sizes` |
 |---|---|
-| Event | `(min-width: 1280px) 456px, (min-width: 768px) 356px, 100vw` |
-| News | `(min-width: 1440px) 1360px, (min-width: 1280px) calc(100vw - 80px), (min-width: 768px) 700px, 100vw` |
-| Video | `(min-width: 1280px) 800px, (min-width: 768px) 700px, 100vw` |
+| Event | `(min-width: 1280px) 456px, (min-width: 768px) 356px, calc(100vw - 40px)` |
+| News | `(min-width: 1440px) 907px, (min-width: 1280px) calc(66.7vw - 53px), (min-width: 768px) 700px, calc(100vw - 40px)` |
+| Video | `(min-width: 1280px) 800px, (min-width: 768px) 700px, calc(100vw - 40px)` |
 
-- **Example, news card at 1x density:** desktop (1440 px) gets the 1920 px file, tablet (768 px) the 750 px file, and a 390 px phone the 640 px file.
-- **Pixel density counts too:** a 390 px phone at 3x needs 1170 pixels, so it gets the 1200 px file. That is still smaller than desktop for news cards, but not for the narrow event cards.
-- **`sizes` lives in `media-card`** as one named preset per card type, so no card can be added without it.
+- **Example, news card at 1x density:** desktop (1440 px) gets the 1080 px file, because the image fills two thirds of the card. Tablet (768 px) gets the 750 px file, and a 375 px phone the 384 px file.
+- **Pixel density counts too:** a 375 px phone at 3x needs 1005 pixels, so it gets the 1080 px file, the same as desktop at 1x.
+- **`sizes` lives in `card-image`** as one named preset per card type, so no card can be added without it.
 - **Different crop on mobile:** if a wide banner reads badly on a phone, use `getImageProps` with `<picture>` to serve a separate mobile crop.
 
 ### Other notes
@@ -215,8 +215,8 @@ Uses the `verify-prod-build` skill: a separate build folder and a port other tha
 | Complete shell | With JavaScript off, every section and heading is visible |
 | No streaming | The prerendered HTML has no `$RC("B:` marker |
 | Client boundary | `"use client"` appears only in `ui/` and the 4 listed components |
-| Responsive | Playwright screenshots at 390, 768, 1280 and 1440 px match the references in layout, with no horizontal scroll |
-| Image sizes | At 390, 768 and 1440 px (1x), each card's `currentSrc` width matches its `sizes` preset; repeat at 390 px and 3x |
+| Responsive | Playwright screenshots at 375, 768, 1280 and 1440 px match the references in layout, with no horizontal scroll |
+| Image sizes | At 375, 768 and 1440 px (1x), each card's `currentSrc` width matches its `sizes` preset; repeat at 375 px and 3x |
 | Interaction | Menus, dialog, tabs, filter and carousel work by keyboard and touch |
 | Accessibility | No axe violations in our own markup (Base UI's focus guards trigger `aria-hidden-focus` while a dropdown is open); reduced motion stops the hero drift and reveals |
 | Performance (targets, Lighthouse mobile, median of 5 runs) | LCP ≤ 2.0 s, CLS ≤ 0.05, TBT ≤ 150 ms |

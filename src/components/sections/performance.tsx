@@ -2,6 +2,7 @@ import { Container } from "@/components/shared/container";
 import { GradientBackdrop } from "@/components/shared/gradient-backdrop";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatBlock } from "@/components/shared/stat-block";
+import { headings } from "@/content/headings";
 import { counters, networkStats } from "@/content/performance";
 import { cn } from "@/lib/utils";
 
@@ -15,9 +16,7 @@ export function Performance() {
       <Container className="flex flex-col gap-12 xl:flex-row xl:justify-between">
         <SectionHeading
           id="performance-title"
-          title="A quick, growing"
-          titleLight="home for finance"
-          description="Activity across the network, from payments to trading. All figures here are sample data, not live numbers."
+          {...headings.performance}
           className="self-start"
         />
         <div className="relative divide-y xl:w-[35%]">

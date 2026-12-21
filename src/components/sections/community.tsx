@@ -2,6 +2,7 @@ import { Container } from "@/components/shared/container";
 import { GradientBackdrop } from "@/components/shared/gradient-backdrop";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { communityLinks } from "@/content/community";
+import { headings } from "@/content/headings";
 
 export function Community() {
   return (
@@ -13,15 +14,15 @@ export function Community() {
           <div className="xl:flex xl:items-center xl:justify-between">
             <SectionHeading
               id="community-title"
-              title="Build together"
-              titleLight="with people worldwide."
+              title={headings.community.title}
+              titleLight={headings.community.titleLight}
             />
             <p className="type-lead relative mt-4 xl:mt-0 xl:max-w-[40%] xl:py-3 xl:pl-6">
               <span
                 aria-hidden="true"
                 className="absolute inset-y-0 left-0 hidden w-px bg-linear-to-b from-[#d884f0] to-[#44eba6] xl:block"
               />
-              Builder, creator, operator or fan: there is a place for you to help.
+              {headings.community.description}
             </p>
           </div>
           <ul className="mt-10 grid gap-1 md:grid-cols-2 xl:grid-cols-3">

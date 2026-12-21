@@ -3,16 +3,16 @@ import { PartnerName, PartnerStrip } from "@/components/shared/partner-strip";
 import { PillLink } from "@/components/shared/pill-link";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatBlock } from "@/components/shared/stat-block";
+import { headings } from "@/content/headings";
 import { fundPartners, institutions } from "@/content/partners";
 
 export function Institutions() {
   return (
-    <section id="institutions" aria-labelledby="institutions-title" className="border-b py-10">
+    <section id="institutions" aria-labelledby="institutions-title" className="py-10">
       <Container>
         <SectionHeading
           id="institutions-title"
-          title="Banks, funds and fintechs"
-          titleLight="are building on Northlane."
+          {...headings.institutions}
           action={<PillLink href="#news">View all</PillLink>}
         />
         <div className="relative isolate mt-10 overflow-hidden rounded-2xl border bg-[radial-gradient(ellipse_60%_40%_at_70%_100%,#3a1466aa,transparent)] xl:mt-16">

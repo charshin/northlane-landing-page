@@ -42,6 +42,15 @@
     radial-gradient(ellipse 90% 26% at 50% 100%, #6a12b0cc, transparent);
 }
 
+/* A bright green line crossed by a violet flare. */
+.beam {
+  background:
+    radial-gradient(ellipse 42% 2px at 26% 50%, #b8ffd9, #2be37f 30%, transparent),
+    radial-gradient(ellipse 34% 2px at 78% 50%, #b8ffd9, #2be37f 30%, transparent),
+    radial-gradient(ellipse 13% 24% at 51% 50%, #9d7bffcc, transparent),
+    radial-gradient(ellipse 60% 34% at 50% 50%, #0f7a4a80, transparent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero {
     animation: drift 24s ease-in-out infinite alternate;

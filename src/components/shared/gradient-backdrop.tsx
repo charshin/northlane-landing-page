@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import styles from "./gradient-backdrop.module.css";
 
 type GradientBackdropProps = {
-  variant: "hero" | "streaks" | "horizon";
+  variant: "hero" | "streaks" | "horizon" | "beam";
   className?: string;
 };
 

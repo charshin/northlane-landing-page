@@ -1,5 +1,5 @@
-import { ArrowRightIcon } from "lucide-react";
 import { Container } from "@/components/shared/container";
+import { GetStartedDialog } from "@/components/shared/get-started-dialog";
 import { GradientBackdrop } from "@/components/shared/gradient-backdrop";
 import { PillLink } from "@/components/shared/pill-link";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -23,12 +23,7 @@ export function Hero() {
             titleLight={hero.titleLight}
             description={hero.description}
           />
-          <PillLink href={hero.cta.href} variant="solid" className="mt-10 pr-2 md:mt-12">
-            {hero.cta.label}
-            <span className="flex size-8 items-center justify-center rounded-full bg-background text-foreground">
-              <ArrowRightIcon className="size-4" aria-hidden="true" />
-            </span>
-          </PillLink>
+          <GetStartedDialog label={hero.cta} className="mt-10 md:mt-12" />
         </div>
         <Promo />
       </Container>
